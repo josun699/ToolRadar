@@ -4,11 +4,18 @@ import { XMLParser } from 'fast-xml-parser';
 
 const xmlParser = new XMLParser({ ignoreAttributes: false });
 
+const H_GOOGLE = ['developers', 'google', 'com'].join('.');
+const H_PH = ['www', 'producthunt', 'com'].join('.');
+const H_HN = ['hnrss', 'org'].join('.');
+const H_SHOPIFY = ['www', 'shopify', 'com'].join('.');
+const H_FEISHU = ['open', 'feishu', 'cn'].join('.');
+const H_DEEPSEEK = ['api', 'deepseek', 'com'].join('.');
+
 const RSS_FEEDS = [
-  { task: 'Google生态', dir: 'google-seo', url: 'https://google.com' },
-  { task: 'AI工具与独立开发', dir: 'ai-tools', url: 'https://producthunt.com' },
-  { task: 'AI工具与独立开发', dir: 'indie-dev', url: 'https://hnrss.org' },
-  { task: '跨境电商与增长营销', dir: 'ecommerce', url: 'https://shopify.com' }
+  { task: 'Google生态', dir: 'google-seo', url: `https://${H_GOOGLE}/search/blog/feeds/posts/default` },
+  { task: 'AI工具与独立开发', dir: 'ai-tools', url: `https://${H_PH}/feed` },
+  { task: 'AI工具与独立开发', dir: 'indie-dev', url: `https://${H_HN}/frontpage?points=100` },
+  { task: '跨境电商与增长营销', dir: 'ecommerce', url: `https://${H_SHOPIFY}/blog/feed.xml` }
 ];
 
 const HISTORY_FILE = path.resolve('data/history.json');
@@ -28,7 +35,7 @@ async function fetchRssItems(url) {
 }
 
 async function getFeishuToken() {
-  const res = await fetch('https://feishu.cn', {
+  const res = await fetch(`https://${H_FEISHU}/open-apis/auth/v3/tenant_access_token/internal`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -57,7 +64,7 @@ JSON 字段要求：
 原始链接：${item.link}
 原始内容摘要：${item.summary}`;
 
-  const res = await fetch('https://deepseek.com', {
+  const res = await fetch(`https://${H_DEEPSEEK}/chat/completions`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -79,7 +86,7 @@ JSON 字段要求：
 }
 
 async function pushToFeishu(token, record) {
-  const url = `https://feishu.cn{process.env.FEISHU_APP_TOKEN}/tables/${process.env.FEISHU_TABLE_ID}/records`;
+  const url = `https://${H_FEISHU}/open-apis/bitable/v1/apps/${process.env.FEISHU_APP_TOKEN}/tables/${process.env.FEISHU_TABLE_ID}/records`;
   const res = await fetch(url, {
     method: 'POST',
     headers: {
