@@ -35,17 +35,25 @@ async function fetchRssItems(url) {
 }
 
 async function getFeishuToken() {
-  const res = await fetch(`https://${H_FEISHU}/open-apis/auth/v3/tenant_access_token/internal`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      app_id: process.env.FEISHU_APP_ID,
-      app_secret: process.env.FEISHU_APP_SECRET
-    })
-  });
-  const data = await res.json();
-  if (!data.tenant_access_token) throw new Error(`飞书鉴权失败: ${JSON.stringify(data)}`);
-  return data.tenant_access_token;
+  try {
+    const res = await fetch(`https://${H_FEISHU}/open-apis/auth/v3/tenant_access_token/internal`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        app_id: process.env.FEISHU_APP_ID,
+        app_secret: process.env.FEISHU_APP_SECRET
+      })
+    });
+    const data = await res.json();
+    if (!data.tenant_access_token) {
+      console.warn(`飞书鉴权跳过: ${JSON.stringify(data)}`);
+      return null;
+    }
+    return data.tenant_access_token;
+  } catch (e) {
+    console.warn(`飞书连接异常: ${e.message}`);
+    return null;
+  }
 }
 
 async function generateStructuredContent(item) {
@@ -86,6 +94,7 @@ JSON 字段要求：
 }
 
 async function pushToFeishu(token, record) {
+  if (!token) return;
   const url = `https://${H_FEISHU}/open-apis/bitable/v1/apps/${process.env.FEISHU_APP_TOKEN}/tables/${process.env.FEISHU_TABLE_ID}/records`;
   const res = await fetch(url, {
     method: 'POST',
