@@ -28,13 +28,13 @@ jobs:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
         run: node scripts/auto-fetch.mjs
 
-      - name: 自动升级品牌文案并提交最新文章回仓库
+      - name: 精准升级品牌文案并提交最新文章回仓库
         run: |
-          git checkout 45113e7 -- src/config.ts src/pages/index.astro
+          git checkout 45113e7 -- src/config.ts src/pages/index.astro astro-paper.config.ts
           node -e '
             const fs = require("fs");
             let cfg = fs.readFileSync("src/config.ts", "utf8");
-            cfg = cfg.replace(/AstroPaper/g, "ToolRadar");
+            cfg = cfg.replace(/"AstroPaper"/g, "\"ToolRadar\"");
             fs.writeFileSync("src/config.ts", cfg);
             let idx = fs.readFileSync("src/pages/index.astro", "utf8");
             idx = idx.replace(/Mingalaba/g, "ToolRadar");
