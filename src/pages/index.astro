@@ -17,255 +17,79 @@ const t = useTranslations(locale);
 
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const recentPosts = sortedPosts.slice(0, postsConfig.perIndex);
 const homePath = getRelativeLocaleUrl(locale, "");
 
-const featuredTools = [
-  {
-    name: "Cursor AI",
-    category: "AI Coding",
-    score: "9.6",
-    price: "Free / $20/mo",
-    desc: "The best AI-first code editor built to make developers extraordinarily productive.",
-    url: "https://cursor.com",
-  },
-  {
-    name: "Photoroom",
-    category: "E-Commerce",
-    score: "9.4",
-    price: "Free / $9.99/mo",
-    desc: "Instant AI background remover and studio product photography for Shopify sellers.",
-    url: "https://photoroom.com",
-  },
-  {
-    name: "ElevenLabs",
-    category: "AI Voice",
-    score: "9.5",
-    price: "Free / $5/mo",
-    desc: "Most realistic AI text-to-speech and voice cloning software for creators.",
-    url: "https://elevenlabs.io",
-  },
-  {
-    name: "Semrush",
-    category: "Google SEO",
-    score: "9.3",
-    price: "Free Trial / $139/mo",
-    desc: "All-in-one marketing toolkit for keyword research, competitor analysis, and SEO.",
-    url: "https://semrush.com",
-  },
-  {
-    name: "Claude 3.7",
-    category: "AI Writing",
-    score: "9.5",
-    price: "Free / $20/mo",
-    desc: "Superior AI assistant for long-form writing, coding, and deep document analysis.",
-    url: "https://claude.ai",
-  },
-  {
-    name: "Midjourney",
-    category: "AI Image",
-    score: "9.4",
-    price: "From $10/mo",
-    desc: "Industry-leading AI image generator for hyper-realistic visuals and brand assets.",
-    url: "https://midjourney.com",
-  },
+const tools = [
+  { name: "Cursor AI", tag: "AI Coding", score: "9.6", price: "Free / $20/mo", desc: "AI-first code editor built for maximum developer productivity.", url: "https://cursor.com" },
+  { name: "Photoroom", tag: "E-Commerce", score: "9.4", price: "Free / $9.99/mo", desc: "Instant AI background remover and studio product photos for Shopify.", url: "https://photoroom.com" },
+  { name: "ElevenLabs", tag: "AI Voice", score: "9.5", price: "Free / $5/mo", desc: "Realistic AI text-to-speech and voice cloning software for creators.", url: "https://elevenlabs.io" },
+  { name: "Semrush", tag: "Google SEO", score: "9.3", price: "Free Trial / $139/mo", desc: "All-in-one toolkit for keyword research, competitor analysis, and SEO.", url: "https://semrush.com" },
+  { name: "Claude 3.7", tag: "AI Writing", score: "9.5", price: "Free / $20/mo", desc: "Superior AI assistant for long-form writing and document analysis.", url: "https://claude.ai" },
+  { name: "Midjourney", tag: "AI Image", score: "9.4", price: "From $10/mo", desc: "Industry-leading AI image generator for hyper-realistic brand visuals.", url: "https://midjourney.com" },
 ];
 ---
 
 <Layout title="ToolRadar — Best AI & E-Commerce Tools (2026)">
   <Header />
-
-  <main
-    id="main-content"
-    data-layout="index"
-    data-home-path={homePath}
-    class="app-layout pb-16"
-  >
-    <!-- 1. 清爽白色科技风 Hero 首屏 -->
-    <section
-      id="hero"
-      class="my-6 rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm sm:px-10"
-    >
-      <span
-        class="mb-4 inline-block rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-blue-600 uppercase"
-      >
+  <main id="main-content" data-layout="index" data-home-path={homePath} class="app-layout pb-16">
+    <section class="my-6 rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
+      <span class="mb-3 inline-block rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600 uppercase">
         Updated Daily • Honest TR Scores
       </span>
-      <h1
-        class="mx-auto mb-4 max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"
-      >
+      <h1 class="mx-auto mb-4 max-w-3xl text-3xl font-extrabold text-slate-900 sm:text-5xl">
         Find the Best <span class="text-blue-600">AI & E-Commerce</span> Tools
       </h1>
-      <p class="mx-auto mb-8 max-w-2xl text-base text-slate-600 sm:text-lg">
-        Unbiased reviews, real pricing breakdowns, and free utilities to help
-        creators, sellers, and founders scale faster.
+      <p class="mx-auto mb-6 max-w-2xl text-base text-slate-600">
+        Unbiased reviews, real pricing breakdowns, and free utilities for creators and sellers.
       </p>
-
       <div class="flex flex-wrap justify-center gap-3">
-        <a
-          href="#top-tools"
-          class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
-        >
-          Browse Top Tools
-        </a>
-        <a
-          href="#free-utilities"
-          class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-        >
-          Free Utilities
-        </a>
-        <a
-          href="#recent-posts"
-          class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-        >
-          Latest Reviews
-        </a>
+        <a href="#top-tools" class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Browse Top Tools</a>
+        <a href="#recent-posts" class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Latest Reviews</a>
       </div>
     </section>
 
-    <!-- 2. 精选高佣金工具网格（Product Hunt 白色卡片风） -->
-    <section id="top-tools" class="pt-8 pb-6">
-      <div class="mb-6">
-        <h2 class="text-2xl font-bold tracking-tight">
-          Featured AI & SaaS Tools
-        </h2>
-        <p class="mt-1 text-sm opacity-75">
-          Hand-picked software tested for ROI, pricing, and daily workflow.
-        </p>
-      </div>
-
+    <section id="top-tools" class="pt-6 pb-8">
+      <h2 class="mb-5 text-2xl font-bold tracking-tight">Featured AI & SaaS Tools</h2>
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          featuredTools.map(tool => (
-            <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm transition hover:border-blue-400 hover:shadow-md">
-              <div>
-                <div class="mb-3 flex items-center justify-between">
-                  <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
-                    {tool.category}
-                  </span>
-                  <span class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
-                    TR Score: {tool.score}
-                  </span>
-                </div>
-                <h3 class="mb-2 text-lg font-bold text-slate-900">
-                  {tool.name}
-                </h3>
-                <p class="mb-4 text-sm leading-relaxed text-slate-600">
-                  {tool.desc}
-                </p>
+        {tools.map(item => (
+          <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm hover:border-blue-400">
+            <div>
+              <div class="mb-3 flex items-center justify-between">
+                <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">{item.tag}</span>
+                <span class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">TR {item.score}</span>
               </div>
-
-              <div class="flex items-center justify-between border-t border-slate-100 pt-3.5">
-                <span class="text-xs font-medium text-slate-500">
-                  {tool.price}
-                </span>
-                <a
-                  href={tool.url}
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                  class="inline-flex items-center rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-600"
-                >
-                  Visit Site →
-                </a>
-              </div>
+              <h3 class="mb-2 text-lg font-bold text-slate-900">{item.name}</h3>
+              <p class="mb-4 text-sm text-slate-600">{item.desc}</p>
             </div>
-          ))
-        }
+            <div class="flex items-center justify-between border-t border-slate-100 pt-3">
+              <span class="text-xs font-medium text-slate-500">{item.price}</span>
+              <a href={item.url} target="_blank" rel="nofollow noopener noreferrer" class="rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-600">
+                Visit Site →
+              </a>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
 
-    <!-- 3. 核心赛道导航卡片 -->
-    <section class="pt-8 pb-6">
-      <div class="mb-5">
-        <h2 class="text-2xl font-bold tracking-tight">Explore by Category</h2>
-      </div>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <a
-          href="/tags/ai-tools/"
-          class="rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm transition hover:border-blue-400"
-        >
-          <span class="text-xs font-bold text-blue-600 uppercase">AI & GPT</span>
-          <h3 class="mt-1 text-base font-bold text-slate-900">
-            AI Productivity
-          </h3>
-          <p class="mt-1 text-xs text-slate-500">
-            Video, writing, voice cloning & workflow tools.
-          </p>
-        </a>
-        <a
-          href="/tags/ecommerce/"
-          class="rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm transition hover:border-blue-400"
-        >
-          <span class="text-xs font-bold text-emerald-600 uppercase">
-            E-Commerce
-          </span>
-          <h3 class="mt-1 text-base font-bold text-slate-900">
-            Store & Growth
-          </h3>
-          <p class="mt-1 text-xs text-slate-500">
-            Shopify apps, ad creatives & product research.
-          </p>
-        </a>
-        <a
-          href="/tags/google-seo/"
-          class="rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm transition hover:border-blue-400"
-        >
-          <span class="text-xs font-bold text-purple-600 uppercase">
-            SEO & GEO
-          </span>
-          <h3 class="mt-1 text-base font-bold text-slate-900">
-            Search Traffic
-          </h3>
-          <p class="mt-1 text-xs text-slate-500">
-            Keyword tools, backlinks & AI search optimization.
-          </p>
-        </a>
-        <a
-          href="/tags/indie-dev/"
-          class="rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm transition hover:border-blue-400"
-        >
-          <span class="text-xs font-bold text-amber-600 uppercase">
-            Indie SaaS
-          </span>
-          <h3 class="mt-1 text-base font-bold text-slate-900">
-            Builder Stack
-          </h3>
-          <p class="mt-1 text-xs text-slate-500">
-            Micro-SaaS tools, hosting & monetization guides.
-          </p>
-        </a>
-      </div>
-    </section>
+    {recentPosts.length > 0 && (
+      <section id="recent-posts" class="border-t border-slate-200 pt-8 pb-6">
+        <h2 class="mb-4 text-2xl font-bold tracking-tight">{t.home.recentPosts}</h2>
+        <ul>
+          {recentPosts.map(data => (
+            <Card variant="h3" {...data} />
+          ))}
+        </ul>
+      </section>
+    )}
 
-    <!-- 4. 免费小工具引流入口 -->
-    <section id="free-utilities" class="pt-8 pb-6">
-      <div
-        class="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm sm:p-8"
-      >
-        <div class="mb-5">
-          <span
-            class="text-xs font-bold tracking-wider text-blue-600 uppercase"
-          >
-            100% Free • No Sign-Up
-          </span>
-          <h2 class="mt-1 text-2xl font-bold text-slate-900">
-            Free Creator & E-Commerce Utilities
-          </h2>
-        </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <a
-            href={getRelativeLocaleUrl(locale, "posts")}
-            class="block rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:bg-blue-50/30"
-          >
-            <div class="mb-1 text-base font-bold text-slate-900">
-              🧮 E-Com Profit Calculator
-            </div>
-            <p class="text-xs text-slate-500">
-              Calculate net margins, ROAS, and ad spend break-even points.
-            </p>
-          </a>
-          <a
-            href={getRelativeLocaleUrl(locale, "posts")}
-            class="block rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:bg-blue-50/30"
-          >
+    <div class="my-8 text-center">
+      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+        {t.home.allPosts}
+        <IconArrowRight class="inline-block rtl:-rotate-180" />
+      </LinkButton>
+    </div>
+  </main>
+  <Footer />
+</Layout>
