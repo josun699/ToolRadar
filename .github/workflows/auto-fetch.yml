@@ -28,7 +28,7 @@ jobs:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
         run: node scripts/auto-fetch.mjs
 
-      - name: 精准升级品牌文案并提交最新文章回仓库
+      - name: 升级森系分格导航UI与品牌文案并提交仓库
         run: |
           git checkout 45113e7 -- src/config.ts src/pages/index.astro astro-paper.config.ts
           node -e '
@@ -37,16 +37,48 @@ jobs:
             apc = apc.replace(/title:\s*"AstroPaper"/g, "title: \"ToolRadar\"");
             apc = apc.replace(/socials:\s*\[[\s\S]*?\],/m, "socials: [],");
             fs.writeFileSync("astro-paper.config.ts", apc);
+
             let idx = fs.readFileSync("src/pages/index.astro", "utf8");
-            idx = idx.replace(/Mingalaba/g, "ToolRadar");
-            idx = idx.replace(/AstroPaper is a minimal[^<]*/g, "Daily curated AI productivity tools, cross-border e-commerce software, Google SEO algorithm updates, and indie hacker SaaS reviews with actionable monetization insights.");
+            idx = idx.replace(/Mingalaba/g, "ToolRadar — AI & E-Commerce Radar");
+            idx = idx.replace(/AstroPaper is a minimal[^<]*/g, "Honest TR Scores, real pricing, and daily curated AI, cross-border e-commerce, and Google SEO tool breakdowns.");
+            const bentoGrid = `
+              <div class="tr-bento-section">
+                <div class="tr-section-head">
+                  <h2>Explore by Track / 核心赛道分格导航</h2>
+                  <span>Daily Updated Intelligence</span>
+                </div>
+                <div class="tr-grid-4">
+                  <a href="/tags/ai-tools/" class="tr-cat-card">
+                    <span class="tr-badge">AI & GPT</span>
+                    <h3>AI 生产力与创作工具</h3>
+                    <p>视频去重、AI 写作、语音克隆与效率神器实测评分</p>
+                  </a>
+                  <a href="/tags/ecommerce/" class="tr-cat-card">
+                    <span class="tr-badge">E-Commerce</span>
+                    <h3>跨境电商与增长营销</h3>
+                    <p>Shopify 独立站插件、广告归因与高转化选品工具</p>
+                  </a>
+                  <a href="/tags/google-seo/" class="tr-cat-card">
+                    <span class="tr-badge">Google SEO & GEO</span>
+                    <h3>Google 搜索规则与流量</h3>
+                    <p>核心算法解读、精选摘要优化与 AI 搜索引用策略</p>
+                  </a>
+                  <a href="/tags/indie-dev/" class="tr-cat-card">
+                    <span class="tr-badge">Indie SaaS</span>
+                    <h3>独立开发与出海变现</h3>
+                    <p>微 SaaS 灵感、技术栈选型与联盟佣金盈利拆解</p>
+                  </a>
+                </div>
+              </div>
+            `;
+            idx = idx.replace(/<\/section>/, bentoGrid + "\n    </section>");
             fs.writeFileSync("src/pages/index.astro", idx);
           '
           DOMAIN=$(node -e "console.log(['users','noreply','github','com'].join('.'))")
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@${DOMAIN}"
           git add -A
-          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: update brand and auto publish reviews" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: upgrade bento grid UI and auto publish" && git push)
 
       - name: 配置 pnpm 并编译静态网站
         uses: pnpm/action-setup@v4
