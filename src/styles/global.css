@@ -1,27 +1,71 @@
-/* === ToolRadar 旗舰导航站分格网格与森系高质感 UI === */
-:root {
-  --tr-mint-bg: #f3f7f4;
-  --tr-card-bg: #ffffff;
-  --tr-green-primary: #0f766e;
-  --tr-green-dark: #115e59;
-  --tr-border: #d5e2da;
+@import "tailwindcss";
+@import "./typography.css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root,
+html[data-theme="light"] {
+  --background: #f3f7f4;
+  --foreground: #132a1e;
+  --accent: #0f766e;
+  --muted: #e6f2ec;
+  --border: #d5e2da;
 }
 
-body {
-  background-color: var(--tr-mint-bg);
-  color: #132a1e;
-  line-height: 1.7;
+html[data-theme="dark"] {
+  --background: #0b1310;
+  --foreground: #e6f2ec;
+  --accent: #2dd4bf;
+  --muted: #152b23;
+  --border: #1f3b31;
 }
 
-html[data-theme="dark"] body {
-  background-color: #0b1310;
-  color: #e6f2ec;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
 }
 
-/* 顶部 Hero 区域：森系渐变高级卡片 */
+@layer base {
+  * {
+    @apply border-border outline-accent/75;
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-muted) transparent;
+  }
+  html {
+    @apply overflow-y-scroll scroll-smooth;
+  }
+  body {
+    @apply flex min-h-svh flex-col bg-background font-mono text-foreground selection:bg-accent/75 selection:text-background;
+    line-height: 1.7;
+  }
+  a,
+  button {
+    @apply outline-offset-1 outline-accent focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-dashed;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+.active-nav {
+  @apply underline decoration-wavy decoration-2 underline-offset-4;
+}
+
+/* === ToolRadar 旗舰导航站分格网格与产品 LOGO 墙 === */
 #hero {
   background: linear-gradient(135deg, #ffffff 0%, #e6f2ec 100%);
-  border: 1px solid var(--tr-border);
+  border: 1px solid #d5e2da;
   border-radius: 18px;
   padding: 2rem 1.75rem !important;
   margin-top: 1.25rem;
@@ -33,11 +77,10 @@ html[data-theme="dark"] #hero {
   border-color: #1f3b31;
 }
 
-/* 四大赛道 Bento Grid 分格导航卡片 */
 .tr-bento-section {
   margin-top: 1.75rem;
   padding-top: 1.25rem;
-  border-top: 1px dashed var(--tr-border);
+  border-top: 1px dashed #d5e2da;
 }
 
 .tr-section-head {
@@ -50,7 +93,7 @@ html[data-theme="dark"] #hero {
 .tr-section-head h2 {
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--tr-green-dark);
+  color: #115e59;
 }
 
 .tr-section-head span {
@@ -62,6 +105,104 @@ html[data-theme="dark"] #hero {
   font-weight: 600;
 }
 
+/* 4列产品 LOGO 墙 */
+.tr-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .tr-logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tr-tool-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #d5e2da;
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.04);
+}
+
+.tr-tool-card:hover {
+  transform: translateY(-2px);
+  border-color: #0f766e;
+  box-shadow: 0 10px 20px -6px rgba(15, 118, 110, 0.16);
+}
+
+html[data-theme="dark"] .tr-tool-card {
+  background: #12211c;
+  border-color: #213d33;
+}
+
+.tr-tool-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+
+.tr-tool-cat {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #0f766e;
+  letter-spacing: 0.04em;
+}
+
+.tr-score-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #065f46;
+  background: #d1fae5;
+  border: 1.5px solid #10b981;
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+}
+
+.tr-tool-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
+}
+
+.tr-tool-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: contain;
+  background: #f8fafc;
+  padding: 2px;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.tr-tool-brand h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.25;
+  color: inherit;
+}
+
+.tr-tool-card p {
+  font-size: 0.78rem;
+  opacity: 0.8;
+  margin: 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 四大赛道 Bento Grid 卡片 */
 .tr-grid-4 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -76,8 +217,8 @@ html[data-theme="dark"] #hero {
 
 .tr-cat-card {
   display: block;
-  background: var(--tr-card-bg);
-  border: 1px solid var(--tr-border);
+  background: #ffffff;
+  border: 1px solid #d5e2da;
   border-radius: 14px;
   padding: 1.1rem 1.2rem;
   text-decoration: none !important;
@@ -87,7 +228,7 @@ html[data-theme="dark"] #hero {
 
 .tr-cat-card:hover {
   transform: translateY(-2px);
-  border-color: var(--tr-green-primary);
+  border-color: #0f766e;
   box-shadow: 0 10px 20px -6px rgba(15, 118, 110, 0.16);
 }
 
@@ -103,7 +244,7 @@ html[data-theme="dark"] .tr-cat-card {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #ffffff;
-  background: var(--tr-green-primary);
+  background: #0f766e;
   padding: 0.15rem 0.55rem;
   border-radius: 6px;
   margin-bottom: 0.45rem;
@@ -123,7 +264,7 @@ html[data-theme="dark"] .tr-cat-card {
   line-height: 1.45;
 }
 
-/* 文章列表：升级为双列分格卡片网格（桌面端两列并排，手机端单列） */
+/* 双列文章列表卡片 */
 #recent-posts ul,
 #featured ul {
   display: grid;
@@ -140,8 +281,8 @@ html[data-theme="dark"] .tr-cat-card {
 
 #recent-posts ul li,
 #featured ul li {
-  background: var(--tr-card-bg);
-  border: 1px solid var(--tr-border);
+  background: #ffffff;
+  border: 1px solid #d5e2da;
   border-radius: 14px;
   padding: 1.25rem 1.35rem;
   margin: 0 !important;
@@ -152,7 +293,7 @@ html[data-theme="dark"] .tr-cat-card {
 #recent-posts ul li:hover,
 #featured ul li:hover {
   transform: translateY(-2px);
-  border-color: var(--tr-green-primary);
+  border-color: #0f766e;
   box-shadow: 0 12px 24px -6px rgba(15, 118, 110, 0.14);
 }
 
@@ -162,10 +303,10 @@ html[data-theme="dark"] #featured ul li {
   border-color: #213d33;
 }
 
-/* 文章详情页：强化表格与联盟 CTA 卡片 */
+/* 文章详情页表格与联盟卡片 */
 article blockquote {
   background: linear-gradient(to right, #ecfdf5, #f8fafc);
-  border-left: 4px solid var(--tr-green-primary) !important;
+  border-left: 4px solid #0f766e !important;
   border-radius: 0 12px 12px 0;
   padding: 1.1rem 1.4rem !important;
   margin: 1.75rem 0 !important;
@@ -182,7 +323,7 @@ article table {
   border-radius: 10px;
   overflow: hidden;
   margin: 1.5rem 0;
-  border: 1px solid var(--tr-border);
+  border: 1px solid #d5e2da;
 }
 
 article th {
@@ -195,7 +336,7 @@ article th {
 
 article td {
   padding: 0.75rem 1rem;
-  border-top: 1px solid var(--tr-border);
+  border-top: 1px solid #d5e2da;
 }
 
 html[data-theme="dark"] article th {
