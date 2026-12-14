@@ -37,3 +37,106 @@
 :target {
   scroll-margin-block: 1rem;
 }
+
+
+/* === ToolRadar 现代科技媒体视觉与高转化卡片升级 === */
+
+/* 1. 提升全站阅读舒适度与高级字体质感 */
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme="dark"] body {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+/* 2. 首页与列表页：将纯文字列表升级为现代圆角悬浮卡片 */
+#recent-posts ul li,
+#featured ul li,
+main ul > li.my-6 {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#recent-posts ul li:hover,
+#featured ul li:hover,
+main ul > li.my-6:hover {
+  transform: translateY(-2px);
+  border-color: #3b82f6;
+  box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.12);
+}
+
+html[data-theme="dark"] #recent-posts ul li,
+html[data-theme="dark"] #featured ul li,
+html[data-theme="dark"] main ul > li.my-6 {
+  background: #131c31;
+  border-color: #1e293b;
+}
+
+/* 3. 首页顶部 Hero 区域：增加渐变科技感横幅边框 */
+#hero {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 2rem 1.75rem !important;
+  margin-top: 1.25rem;
+  box-shadow: 0 4px 16px -4px rgba(37, 99, 235, 0.06);
+}
+
+html[data-theme="dark"] #hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  border-color: #1e293b;
+}
+
+/* 4. 文章详情页：强化商业评测信息框（Blockquote CTA 卡片）与表格质感 */
+article blockquote {
+  background: linear-gradient(to right, #eff6ff, #f8fafc);
+  border-left: 4px solid #2563eb !important;
+  border-radius: 0 12px 12px 0;
+  padding: 1.1rem 1.4rem !important;
+  margin: 1.75rem 0 !important;
+  font-style: normal !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.05);
+}
+
+html[data-theme="dark"] article blockquote {
+  background: linear-gradient(to right, #172554, #0f172a);
+}
+
+article table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+article th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.75rem 1rem;
+}
+
+article td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+html[data-theme="dark"] article th {
+  background-color: #1e293b;
+}
+
+html[data-theme="dark"] article td {
+  border-color: #334155;
+}
