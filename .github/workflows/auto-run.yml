@@ -1,0 +1,46 @@
+name: Auto Run with Google API
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 下载仓库代码到云端运行环境
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. 安装 Python 运行环境
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 3. 安装依赖包（确保仓库根目录有 requirements.txt，没有的话改成 pip install google-genai）
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install google-genai; fi
+
+      # 4. 核心步骤：注入密钥并运行 Python 脚本
+      - name: Run Google API script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        # 【必改】把下面的 main.py 改成你仓库里真实的 Python 文件路径
+        run: python main.py
+
+      # 5. 自动提交脚本生成或修改的文件
+      - name: Commit and push updated files
+        run: |
+          git config --local user.email "41898282+github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add .
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update generated content" && git push)
