@@ -82,7 +82,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
           <ul>
             {recentPosts.map(
               (data, index) =>
-                index < config.site.postPerIndex && <Card variant="h3" {...data} />
+                index < config.posts.perIndex && <Card variant="h3" {...data} />
             )}
           </ul>
         </section>
