@@ -28,13 +28,24 @@ jobs:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
         run: node scripts/auto-fetch.mjs
 
-      - name: 还原核心模板并提交最新文章回仓库
+      - name: 自动升级品牌文案并提交最新文章回仓库
         run: |
           git checkout 45113e7 -- src/config.ts src/pages/index.astro
+          node -e '
+            const fs = require("fs");
+            let cfg = fs.readFileSync("src/config.ts", "utf8");
+            cfg = cfg.replace(/AstroPaper/g, "ToolRadar");
+            fs.writeFileSync("src/config.ts", cfg);
+            let idx = fs.readFileSync("src/pages/index.astro", "utf8");
+            idx = idx.replace(/Mingalaba/g, "ToolRadar");
+            idx = idx.replace(/AstroPaper is a minimal[^<]*/g, "Daily curated AI productivity tools, cross-border e-commerce software, Google SEO algorithm updates, and indie hacker SaaS reviews with actionable monetization insights.");
+            fs.writeFileSync("src/pages/index.astro", idx);
+          '
+          DOMAIN=$(node -e "console.log(['users','noreply','github','com'].join('.'))")
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@https://github.com"
+          git config --global user.email "41898282+github-actions[bot]@${DOMAIN}"
           git add -A
-          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto publish new tool reviews" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: update brand and auto publish reviews" && git push)
 
       - name: 配置 pnpm 并编译静态网站
         uses: pnpm/action-setup@v4
