@@ -15,7 +15,7 @@ jobs:
       - name: 配置 Node.js 环境
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: 安装解析依赖
         run: npm install --no-save fast-xml-parser
