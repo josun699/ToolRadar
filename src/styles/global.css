@@ -1,115 +1,179 @@
-@import "tailwindcss";
-@import "./theme.css";
-@import "./typography.css";
-@import "rehype-callouts/theme/obsidian";
-
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-
-@layer base {
-  * {
-    @apply border-border outline-accent/75;
-    scrollbar-width: auto;
-    scrollbar-color: var(--color-muted) transparent;
-  }
-  a,
-  button,
-  #main-content {
-    @apply outline-accent outline-offset-1 focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-dashed;
-  }
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
+/* === ToolRadar 旗舰导航站分格网格与森系高质感 UI === */
+:root {
+  --tr-mint-bg: #f3f7f4;
+  --tr-card-bg: #ffffff;
+  --tr-green-primary: #0f766e;
+  --tr-green-dark: #115e59;
+  --tr-border: #d5e2da;
 }
 
-@utility max-w-app {
-  @apply max-w-3xl;
-}
-
-@utility app-layout {
-  @apply max-w-app mx-auto w-full px-4;
-}
-
-@utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
-}
-
-:target {
-  scroll-margin-block: 1rem;
-}
-
-
-/* === ToolRadar 现代科技媒体视觉与高转化卡片升级 === */
-
-/* 1. 提升全站阅读舒适度与高级字体质感 */
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
-  line-height: 1.75;
-  letter-spacing: -0.01em;
+  background-color: var(--tr-mint-bg);
+  color: #132a1e;
+  line-height: 1.7;
 }
 
 html[data-theme="dark"] body {
-  background-color: #0b1120;
-  color: #f1f5f9;
+  background-color: #0b1310;
+  color: #e6f2ec;
 }
 
-/* 2. 首页与列表页：将纯文字列表升级为现代圆角悬浮卡片 */
-#recent-posts ul li,
-#featured ul li,
-main ul > li.my-6 {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 1.35rem 1.5rem;
-  margin-bottom: 1.15rem;
-  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-#recent-posts ul li:hover,
-#featured ul li:hover,
-main ul > li.my-6:hover {
-  transform: translateY(-2px);
-  border-color: #3b82f6;
-  box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.12);
-}
-
-html[data-theme="dark"] #recent-posts ul li,
-html[data-theme="dark"] #featured ul li,
-html[data-theme="dark"] main ul > li.my-6 {
-  background: #131c31;
-  border-color: #1e293b;
-}
-
-/* 3. 首页顶部 Hero 区域：增加渐变科技感横幅边框 */
+/* 顶部 Hero 区域：森系渐变高级卡片 */
 #hero {
-  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-  border: 1px solid #dbeafe;
-  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #e6f2ec 100%);
+  border: 1px solid var(--tr-border);
+  border-radius: 18px;
   padding: 2rem 1.75rem !important;
   margin-top: 1.25rem;
-  box-shadow: 0 4px 16px -4px rgba(37, 99, 235, 0.06);
+  box-shadow: 0 6px 20px -6px rgba(15, 118, 110, 0.08);
 }
 
 html[data-theme="dark"] #hero {
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-  border-color: #1e293b;
+  background: linear-gradient(135deg, #101f1a 0%, #152b23 100%);
+  border-color: #1f3b31;
 }
 
-/* 4. 文章详情页：强化商业评测信息框（Blockquote CTA 卡片）与表格质感 */
+/* 四大赛道 Bento Grid 分格导航卡片 */
+.tr-bento-section {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--tr-border);
+}
+
+.tr-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.tr-section-head h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--tr-green-dark);
+}
+
+.tr-section-head span {
+  font-size: 0.78rem;
+  background: #dcfce7;
+  color: #166534;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.tr-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .tr-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tr-cat-card {
+  display: block;
+  background: var(--tr-card-bg);
+  border: 1px solid var(--tr-border);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.04);
+}
+
+.tr-cat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--tr-green-primary);
+  box-shadow: 0 10px 20px -6px rgba(15, 118, 110, 0.16);
+}
+
+html[data-theme="dark"] .tr-cat-card {
+  background: #12211c;
+  border-color: #213d33;
+}
+
+.tr-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: var(--tr-green-primary);
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  margin-bottom: 0.45rem;
+}
+
+.tr-cat-card h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0.2rem 0 0.35rem 0;
+  color: inherit;
+}
+
+.tr-cat-card p {
+  font-size: 0.85rem;
+  opacity: 0.82;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* 文章列表：升级为双列分格卡片网格（桌面端两列并排，手机端单列） */
+#recent-posts ul,
+#featured ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  #recent-posts ul,
+  #featured ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+#recent-posts ul li,
+#featured ul li {
+  background: var(--tr-card-bg);
+  border: 1px solid var(--tr-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  margin: 0 !important;
+  box-shadow: 0 2px 8px -2px rgba(15, 118, 110, 0.05);
+  transition: all 0.22s ease;
+}
+
+#recent-posts ul li:hover,
+#featured ul li:hover {
+  transform: translateY(-2px);
+  border-color: var(--tr-green-primary);
+  box-shadow: 0 12px 24px -6px rgba(15, 118, 110, 0.14);
+}
+
+html[data-theme="dark"] #recent-posts ul li,
+html[data-theme="dark"] #featured ul li {
+  background: #12211c;
+  border-color: #213d33;
+}
+
+/* 文章详情页：强化表格与联盟 CTA 卡片 */
 article blockquote {
-  background: linear-gradient(to right, #eff6ff, #f8fafc);
-  border-left: 4px solid #2563eb !important;
+  background: linear-gradient(to right, #ecfdf5, #f8fafc);
+  border-left: 4px solid var(--tr-green-primary) !important;
   border-radius: 0 12px 12px 0;
   padding: 1.1rem 1.4rem !important;
   margin: 1.75rem 0 !important;
   font-style: normal !important;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.05);
 }
 
 html[data-theme="dark"] article blockquote {
-  background: linear-gradient(to right, #172554, #0f172a);
+  background: linear-gradient(to right, #132e26, #0b1310);
 }
 
 article table {
@@ -118,25 +182,23 @@ article table {
   border-radius: 10px;
   overflow: hidden;
   margin: 1.5rem 0;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--tr-border);
 }
 
 article th {
-  background-color: #f1f5f9;
-  font-weight: 600;
+  background-color: #e6f2ec;
+  color: #064e3b;
+  font-weight: 700;
   text-align: left;
   padding: 0.75rem 1rem;
 }
 
 article td {
   padding: 0.75rem 1rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--tr-border);
 }
 
 html[data-theme="dark"] article th {
-  background-color: #1e293b;
-}
-
-html[data-theme="dark"] article td {
-  border-color: #334155;
+  background-color: #17332a;
+  color: #a7f3d0;
 }
