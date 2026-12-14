@@ -26,8 +26,9 @@ jobs:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
         run: node scripts/auto-fetch.mjs
 
-      - name: 提交生成的文章、CSV与去重记录回仓库
+      - name: 还原核心模板并提交最新文章回仓库
         run: |
+          git checkout 45113e7 -- src/config.ts src/pages/index.astro
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@https://github.com"
           git add -A
