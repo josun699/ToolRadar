@@ -1,186 +1,164 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import IconRss from "@/assets/icons/IconRss.svg";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const { posts: postsConfig } = config;
+const { socials, posts: postsConfig } = config;
+
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
-const recentPosts = sortedPosts.slice(0, postsConfig.perIndex);
+const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
+const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 const homePath = getRelativeLocaleUrl(locale, "");
-
-// 精选工具目录数据（后续拿到联盟链接后，直接把 url 替换成你的推广链接）
-const directoryTools = [
-  { name: "Cursor AI", cat: "AI Coding", score: "9.6", price: "Free / $20/mo", desc: "AI-first code editor built to make developers extraordinarily productive.", url: "https://cursor.com", badge: "Top Pick" },
-  { name: "Photoroom", cat: "E-Commerce", score: "9.4", price: "Free / $9.99/mo", desc: "Instant AI background remover and studio product photos for Shopify.", url: "https://photoroom.com", badge: "Best E-Com" },
-  { name: "ElevenLabs", cat: "AI Voice", score: "9.5", price: "Free / $5/mo", desc: "Realistic AI text-to-speech and voice cloning software for creators.", url: "https://elevenlabs.io", badge: "Popular" },
-  { name: "Semrush", cat: "Google SEO", score: "9.3", price: "Free Trial / $139/mo", desc: "All-in-one marketing toolkit for keyword research and competitor SEO.", url: "https://semrush.com", badge: "Pro SEO" },
-  { name: "Claude 3.7", cat: "AI Writing", score: "9.5", price: "Free / $20/mo", desc: "Superior AI assistant for long-form writing, coding, and deep analysis.", url: "https://claude.ai", badge: "Editor Choice" },
-  { name: "Midjourney", cat: "AI Image", score: "9.4", price: "From $10/mo", desc: "Industry-leading AI image generator for hyper-realistic brand visuals.", url: "https://midjourney.com", badge: "Best Visuals" },
-  { name: "AdCreative.ai", cat: "E-Commerce", score: "9.1", price: "Free Trial / $29/mo", desc: "Generate high-converting ad creatives and social banners with AI.", url: "https://adcreative.ai", badge: "High ROI" },
-  { name: "Perplexity AI", cat: "Google SEO", score: "9.4", price: "Free / $20/mo", desc: "Real-time AI answer engine for market research and GEO citations.", url: "https://perplexity.ai", badge: "Trending" },
-  { name: "Jasper AI", cat: "AI Writing", score: "9.0", price: "Free Trial / $39/mo", desc: "Enterprise AI marketing copilot for brand-consistent blog & ad copy.", url: "https://jasper.ai", badge: "Marketing" },
-];
-
-const categories = ["All", "AI Coding", "E-Commerce", "AI Voice", "Google SEO", "AI Writing", "AI Image"];
 ---
 
-<Layout title="ToolRadar — AI & E-Commerce Tool Directory (2026)">
+<Layout>
   <Header />
-  <main id="main-content" data-layout="index" data-home-path={homePath} class="app-layout pb-16">
-    <!-- 1. Product Hunt 风格首屏 + 顶部实时大搜索框 -->
-    <section class="my-6 rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
-      <span class="mb-3 inline-block rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-600 uppercase">
-        Curated Daily • Verified TR Scores
-      </span>
-      <h1 class="mx-auto mb-3 max-w-3xl text-3xl font-extrabold text-slate-900 sm:text-5xl">
-        Discover the Best <span class="text-blue-600">AI & E-Commerce</span> Tools
-      </h1>
-      <p class="mx-auto mb-7 max-w-2xl text-base text-slate-600">
-        Honest reviews, real pricing, and curated SaaS tools to grow your traffic and revenue.
-      </p>
-
-      <!-- 实时搜索框 -->
-      <div class="mx-auto max-w-xl">
-        <input
-          id="tool-search"
-          type="text"
-          placeholder="Search AI tools, SEO, Shopify apps, pricing..."
-          class="w-full rounded-xl border border-slate-300 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 shadow-inner focus:border-blue-500 focus:bg-white focus:outline-none"
+  <main
+    id="main-content"
+    data-layout="index"
+    data-home-path={homePath}
+    class="app-layout my-1"
+  >
+    <section id="hero" class="border-border border-b pt-8 pb-6">
+      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
+        ToolRadar — AI & E-Commerce Radar
+      </h1>{" "}
+      <a
+        target="_blank"
+        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+        class="inline-block"
+        aria-label="RSS Feed"
+        title="RSS Feed"
+      >
+        <IconRss
+          width={20}
+          height={20}
+          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
         />
-      </div>
+        <span class="sr-only">RSS Feed</span>
+      </a>
 
-      <!-- 交互式分类筛选胶囊 -->
-      <div id="cat-filters" class="mt-6 flex flex-wrap justify-center gap-2">
-        {categories.map((cat, idx) => (
-          <button
-            type="button"
-            data-cat={cat}
-            class:list={[
-              "filter-btn rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer",
-              idx === 0
-                ? "bg-slate-900 text-white"
-                : "border border-slate-200 bg-white text-slate-600 hover:border-blue-400 hover:text-blue-600"
-            ]}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-    </section>
-
-    <!-- 2. 可筛选的工具卡片网格 -->
-    <section id="directory-grid" class="pt-4 pb-10">
-      <div class="mb-5 flex items-center justify-between">
-        <h2 class="text-2xl font-bold tracking-tight">Featured Directory</h2>
-        <span id="tool-count" class="text-xs font-medium text-slate-500">Showing {directoryTools.length} tools</span>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {directoryTools.map(item => (
-          <div
-            data-name={item.name.toLowerCase()}
-            data-cat={item.cat}
-            data-desc={item.desc.toLowerCase()}
-            class="tool-card flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm transition hover:border-blue-400 hover:shadow-md"
-          >
-            <div>
-              <div class="mb-3 flex items-center justify-between">
-                <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">{item.cat}</span>
-                <span class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">TR {item.score}/10</span>
-              </div>
-              <h3 class="mb-1.5 text-lg font-bold text-slate-900">{item.name}</h3>
-              <p class="mb-4 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+      <p>
+        Honest TR Scores, real pricing, and daily curated AI, cross-border e-commerce, and Google SEO tool breakdowns.</p>
+      <p class="mt-2">
+        Read the blog posts or check{" "}
+        <LinkButton
+          class="hover:text-accent underline decoration-dashed underline-offset-4"
+          href="https://github.com/satnaing/astro-paper#readme"
+        >
+          README
+        </LinkButton>{" "}
+        for more info.
+      </p>
+      {
+        socials.length > 0 && (
+          <div class="mt-4 flex max-sm:flex-col sm:items-center">
+            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
+              {t.home.socialLinks}:
             </div>
-            <div class="flex items-center justify-between border-t border-slate-100 pt-3.5">
-              <span class="text-xs font-medium text-slate-500">{item.price}</span>
-              <a
-                href={item.url}
-                target="_blank"
-                rel="nofollow noopener noreferrer"
-                class="rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700"
-              >
-                Visit Site →
-              </a>
-            </div>
+            <Socials />
           </div>
-        ))}
+        )
+      }
+    
+    <div class="tr-bento-section">
+      <div class="tr-section-head">
+        <h2>Explore by Track / 核心赛道分格导航</h2>
+        <span>Daily Updated Intelligence</span>
       </div>
+      <div class="tr-grid-4">
+        <a href="/tags/ai-tools/" class="tr-cat-card">
+          <span class="tr-badge">AI & GPT</span>
+          <h3>AI 生产力与创作工具</h3>
+          <p>视频去重、AI 写作、语音克隆与效率神器实测评分</p>
+        </a>
+        <a href="/tags/ecommerce/" class="tr-cat-card">
+          <span class="tr-badge">E-Commerce</span>
+          <h3>跨境电商与增长营销</h3>
+          <p>Shopify 独立站插件、广告归因与高转化选品工具</p>
+        </a>
+        <a href="/tags/google-seo/" class="tr-cat-card">
+          <span class="tr-badge">Google SEO & GEO</span>
+          <h3>Google 搜索规则与流量</h3>
+          <p>核心算法解读、精选摘要优化与 AI 搜索引用策略</p>
+        </a>
+        <a href="/tags/indie-dev/" class="tr-cat-card">
+          <span class="tr-badge">Indie SaaS</span>
+          <h3>独立开发与出海变现</h3>
+          <p>微 SaaS 灵感、技术栈选型与联盟佣金盈利拆解</p>
+        </a>
+      </div>
+    </div>
+  
     </section>
 
-    <!-- 3. 自动化抓取的独立深度测评详情页列表（Google SEO 长尾流量核心） -->
-    {recentPosts.length > 0 && (
-      <section id="recent-posts" class="border-t border-slate-200 pt-8 pb-6">
-        <div class="mb-5 flex items-center justify-between">
-          <h2 class="text-2xl font-bold tracking-tight">Latest Tool Reviews & Comparisons</h2>
-          <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-            {t.home.allPosts}
-            <IconArrowRight class="inline-block rtl:-rotate-180" />
-          </LinkButton>
-        </div>
-        <ul>
-          {recentPosts.map(data => (
-            <Card variant="h3" {...data} />
-          ))}
-        </ul>
-      </section>
-    )}
+    {
+      featuredPosts.length > 0 && (
+        <section
+          id="featured"
+          class:list={[
+            "pt-12 pb-6",
+            { "border-border border-b": recentPosts.length > 0 },
+          ]}
+        >
+          <h2 class="text-2xl font-semibold tracking-wide">
+            {t.home.featured}
+          </h2>
+          <ul>
+            {featuredPosts.map(data => (
+              <Card variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      recentPosts.length > 0 && (
+        <section id="recent-posts" class="pt-12 pb-6">
+          <h2 class="text-2xl font-semibold tracking-wide">
+            {t.home.recentPosts}
+          </h2>
+          <ul>
+            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+              <Card variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="my-8 text-center">
+      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+        {t.home.allPosts}
+        <IconArrowRight class="inline-block rtl:-rotate-180" />
+      </LinkButton>
+    </div>
   </main>
   <Footer />
 </Layout>
 
 <script>
-  function initDirectoryFilter() {
-    const searchInput = document.getElementById("tool-search") as HTMLInputElement | null;
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".tool-card");
-    const countEl = document.getElementById("tool-count");
-    let activeCat = "All";
-
-    function filterCards() {
-      const query = (searchInput?.value || "").toLowerCase().trim();
-      let visible = 0;
-      cards.forEach(card => {
-        const el = card as HTMLElement;
-        const name = el.dataset.name || "";
-        const cat = el.dataset.cat || "";
-        const desc = el.dataset.desc || "";
-        const matchCat = activeCat === "All" || cat === activeCat;
-        const matchQuery = !query || name.includes(query) || desc.includes(query) || cat.toLowerCase().includes(query);
-        if (matchCat && matchQuery) {
-          el.style.display = "flex";
-          visible++;
-        } else {
-          el.style.display = "none";
-        }
-      });
-      if (countEl) countEl.textContent = `Showing ${visible} tools`;
+  document.addEventListener("astro:page-load", () => {
+    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
+      ?.dataset;
+    const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    if (indexLayout?.layout) {
+      sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
     }
-
-    searchInput?.addEventListener("input", filterCards);
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => {
-          b.className = "filter-btn rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer border border-slate-200 bg-white text-slate-600 hover:border-blue-400 hover:text-blue-600";
-        });
-        btn.className = "filter-btn rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer bg-slate-900 text-white";
-        activeCat = (btn as HTMLElement).dataset.cat || "All";
-        filterCards();
-      });
-    });
-  }
-
-  initDirectoryFilter();
-  document.addEventListener("astro:page-load", initDirectoryFilter);
+  });
 </script>
