@@ -33,9 +33,10 @@ jobs:
           git checkout 45113e7 -- src/config.ts src/pages/index.astro astro-paper.config.ts
           node -e '
             const fs = require("fs");
-            let cfg = fs.readFileSync("src/config.ts", "utf8");
-            cfg = cfg.replace(/"AstroPaper"/g, "\"ToolRadar\"");
-            fs.writeFileSync("src/config.ts", cfg);
+            let apc = fs.readFileSync("astro-paper.config.ts", "utf8");
+            apc = apc.replace(/title:\s*"AstroPaper"/g, "title: \"ToolRadar\"");
+            apc = apc.replace(/socials:\s*\[[\s\S]*?\],/m, "socials: [],");
+            fs.writeFileSync("astro-paper.config.ts", apc);
             let idx = fs.readFileSync("src/pages/index.astro", "utf8");
             idx = idx.replace(/Mingalaba/g, "ToolRadar");
             idx = idx.replace(/AstroPaper is a minimal[^<]*/g, "Daily curated AI productivity tools, cross-border e-commerce software, Google SEO algorithm updates, and indie hacker SaaS reviews with actionable monetization insights.");
