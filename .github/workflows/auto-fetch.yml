@@ -28,10 +28,9 @@ jobs:
 
       - name: 提交生成的文章、CSV与去重记录回仓库
         run: |
-          HOST="https://github.com"
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@${HOST}"
-          git add src/content/posts data/history.json data/digest.csv
+          git config --global user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A
           git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto publish new tool reviews" && git push)
 
       - name: 配置 pnpm 并编译静态网站
